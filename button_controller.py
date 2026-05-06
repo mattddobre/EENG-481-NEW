@@ -5,10 +5,6 @@ import time
 import threading
 import sys
 
-# =========================
-# Configuration
-# =========================
-
 BUTTON_PIN = 17
 ROBOT_SCRIPT = "test_api.py"
 SOUND_SCRIPT = "sound.py"
@@ -18,9 +14,6 @@ MIN_PRESS_INTERVAL = 1.0
 LONG_PRESS_TIME = 3.0
 ENABLE_DOUBLE_PRESS_RESTART = True
 
-# =========================
-# Hardware Setup
-# =========================
 
 button = Button(BUTTON_PIN, pull_up=True, bounce_time=BOUNCE_TIME)
 
@@ -31,9 +24,6 @@ last_press_time = 0
 last_short_press_time = 0
 exit_requested = False
 
-# =========================
-# Process Management
-# =========================
 
 def start_robot():
     global robot_process, sound_process, running
@@ -65,9 +55,6 @@ def restart_robot():
     time.sleep(0.5)
     start_robot()
 
-# =========================
-# Watchdog Thread
-# =========================
 
 def watchdog():
     global running, robot_process, sound_process
@@ -80,9 +67,6 @@ def watchdog():
 
 threading.Thread(target=watchdog, daemon=True).start()
 
-# =========================
-# Button Handlers
-# =========================
 
 def handle_short_press():
     global last_press_time, last_short_press_time
@@ -116,9 +100,6 @@ button.when_pressed = handle_short_press
 button.when_held = handle_long_press
 button.hold_time = LONG_PRESS_TIME
 
-# =========================
-# Main Loop
-# =========================
 
 print("Robot controller ready.")
 print("Short press: Start/Stop")
