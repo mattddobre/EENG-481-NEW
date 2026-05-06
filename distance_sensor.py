@@ -1,9 +1,6 @@
 import time
 from gpiozero import DistanceSensor
 
-# =========================
-# Sensor Setup
-# =========================
 
 sensor_front = DistanceSensor(echo=24, trigger=23, max_distance=2)
 sensor_left  = DistanceSensor(echo=22, trigger=27, max_distance=2)
@@ -14,10 +11,6 @@ sensor_side_wr = DistanceSensor(echo=16, trigger=25, max_distance=2)
 
 print("Starting sensor test... (CTRL+C to stop)")
 print("Values shown in centimeters\n")
-
-# =========================
-# Main Loop
-# =========================
 
 try:
     while True:
