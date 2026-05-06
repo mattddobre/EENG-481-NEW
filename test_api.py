@@ -6,9 +6,6 @@ import robot_api as robot
 import numpy as np
 
 
-# =========================
-# Configuration
-# =========================
 
 OBSTACLE_DISTANCE_CM = 25
 SIDE_WALL_DISTANCE_CM = 25
@@ -37,10 +34,6 @@ WALL_TURN_ANGLE = 15
 POST_AVOID_GRACE = 0.4
 POST_WALL_GRACE = 0.5
 
-
-# =========================
-# AR(2) filter state
-# =========================
 
 _ar_y1 = 0.0
 _ar_y2 = 0.0
@@ -72,9 +65,6 @@ def set_steered_forward(bias):
     robot._apply_motor_values(left, left, right, right)
 
 
-# =========================
-# Sensors
-# =========================
 
 sensor_front   = DistanceSensor(echo=24, trigger=23, max_distance=2)
 sensor_left    = DistanceSensor(echo=22, trigger=27, max_distance=2)
@@ -83,9 +73,6 @@ sensor_side_wl = DistanceSensor(echo=19, trigger=26, max_distance=2)
 sensor_side_wr = DistanceSensor(echo=16, trigger=25, max_distance=2)
 
 
-# =========================
-# State Machine
-# =========================
 
 class State(Enum):
     WANDER       = 1
@@ -99,9 +86,6 @@ grace_timer = 0.0
 wall_grace  = 0.0
 
 
-# =========================
-# Helpers
-# =========================
 
 def front_obstacle():
     return (
@@ -128,9 +112,6 @@ def set_pivot_right(speed):
     robot._apply_motor_values(right, right, left, left)
 
 
-# =========================
-# Main Controller Loop
-# =========================
 
 print("Starting AR(2) smooth steering... (CTRL+C to stop)")
 
